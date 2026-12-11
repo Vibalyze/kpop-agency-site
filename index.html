@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kpop Agency: Idol Manager &mdash; a girl group producer sim</title>
+<meta name="description" content="Run a small K-pop agency in Seoul. Scout trainees, debut girl groups, plan comebacks and race rival agencies to the year-end awards. Offline for iOS, no ads, no purchases.">
+<meta property="og:title" content="Kpop Agency: Idol Manager">
+<meta property="og:description" content="Run a small K-pop agency in Seoul. Find girls nobody noticed, train them, debut them, and give them a reason to stay.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff6f9;
+    --surface: #ffe9f1;
+    --surface-lav: #f6f2ff;
+    --seat: #ffdce8;
+    --line: #f2c8d8;
+    --line-lav: #e5dcf8;
+    --text: #3a1d2a;
+    --muted: #6e4a5b;
+    --band: #ff5c93;
+    --band2: #b79cff;
+    --accent: #c42763;
+    --accent-hover: #8f1646;
+    --mint: #7ed9b5;
+    --butter: #ffd36e;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0 20px 72px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .studio-band {
+    height: 6px;
+    margin: 0 -20px 0;
+    background: linear-gradient(90deg, var(--band), var(--band2));
+  }
+  main { max-width: 42rem; margin: 0 auto; }
+  .hero { padding: 56px 0 8px; }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: var(--seat);
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+  .pill.lav {
+    background: var(--surface-lav);
+    border-color: var(--line-lav);
+  }
+  h1 {
+    font-size: clamp(2.1rem, 8.5vw, 3.25rem);
+    line-height: 1.06;
+    margin: 0 0 14px;
+    letter-spacing: -0.03em;
+    font-weight: 900;
+  }
+  .sub {
+    display: block;
+    font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    margin-top: 6px;
+  }
+  .lede {
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0 0 36px;
+    max-width: 34rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 44px 0 12px;
+  }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  li { margin-bottom: 10px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-hover); }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--band);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 24px 0;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  .card p { margin: 0 0 14px; }
+  .card p.note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .choices { list-style: none; padding: 0; margin: 0; }
+  .choices li {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 15px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .choices li:last-child { margin-bottom: 0; }
+  .promises {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 18px;
+  }
+  .promises li {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--surface-lav);
+    border: 1px solid var(--line-lav);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+  .cta-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-top: 12px;
+  }
+  .cta-box p:last-child { margin-bottom: 0; }
+  footer {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  footer p { margin: 0 0 8px; }
+  footer p:last-child { margin-bottom: 0; }
+  .footer-nav a { font-weight: 600; }
+  @media (max-width: 520px) {
+    .hero { padding-top: 40px; }
+    .card, .cta-box { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="studio-band" aria-hidden="true"></div>
+<main>
+
+  <section class="hero">
+    <div class="pills">
+      <span class="pill">iPhone &middot; iOS 16+</span>
+      <span class="pill lav">Offline &middot; Rated 13+</span>
+      <span class="pill">Free &middot; No ads &middot; No IAP</span>
+    </div>
+    <h1>Kpop Agency
+      <span class="sub">Idol Manager &mdash; Girl group producer sim</span>
+    </h1>
+    <p class="lede">Run a small K-pop agency in Seoul. Find girls nobody noticed, train them, debut them, and give them a reason to stay.</p>
+  </section>
+
+  <h2>Your week</h2>
+
+  <p>A few hours, and too many people who need them. Talk to a trainee whose confidence is slipping. Give an overworked main vocal a week off. Go watch a new face in a trial room before a bigger agency signs her.</p>
+
+  <p>You read people, not probabilities. Scouts show stars and ranges, never the full truth. Run a trial week, read the coach report and trust your eye.</p>
+
+  <div class="card">
+    <span class="card-tag">Agency inbox &middot; Week 14</span>
+    <p>A cosmetics brand offers a big, strict deal for your rookie group right before comeback week. Your leader says the schedule is already too tight.</p>
+    <ul class="choices">
+      <li>Sign the deal and push through</li>
+      <li>Turn it down and protect the comeback</li>
+      <li>Send one member alone and split the week</li>
+    </ul>
+    <p class="note">No win percentages. Every option shows its cost, and your group remembers what you chose.</p>
+  </div>
+
+  <h2>How it plays</h2>
+
+  <ul>
+    <li><strong>Plan every comeback.</strong> Pick the concept, the sound, the center, the video and the release week. There are no displayed win chances &mdash; you learn what lands by releasing it.</li>
+    <li><strong>Keep your word.</strong> Your idols have wishes, fights, bad weeks and limits. Keep promises and build trust; push past their limits and they burn out or leave.</li>
+    <li><strong>Grow from basement to legend.</strong> Upgrade dorms, studios and coaches. Launch a second group, solos, brand deals, concerts, world tours and Japan releases.</li>
+    <li><strong>Rivals and awards.</strong> Other agencies court your talent and race you up the weekly charts. Chase Rookie of the Year and the year-end grand prizes.</li>
+  </ul>
+
+  <h2>Honest by design</h2>
+
+  <ul class="promises">
+    <li>No ads</li>
+    <li>No in-app purchases</li>
+    <li>No accounts or login</li>
+    <li>Plays fully offline</li>
+  </ul>
+
+  <p>Your agency is saved locally on your own iPhone. The app sends a few anonymous product interaction statistics and error diagnostics so we can improve the game and fix bugs, and you can switch them off any time in Settings. See the <a href="privacy.html">privacy policy</a>.</p>
+
+  <p>All idols, groups, agencies, brands and songs in the game are invented. Any resemblance to real ones is a coincidence.</p>
+
+  <h2>Get it</h2>
+
+  <div class="cta-box">
+    <p>Built for iPhone (iOS 16 or later). Write to <a href="mailto:vibalyze@zohomail.eu">vibalyze@zohomail.eu</a> if you want to join the TestFlight or have a question.</p>
+  </div>
+
+  <footer>
+    <p class="footer-nav"><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of use</a> &middot; <a href="support.html">Support</a></p>
+    <p>Kpop Agency: Idol Manager is made and published by Vibalyze O&Uuml;, J&auml;rvevana tee 9, 11314 Tallinn, Estonia (registry code 17240903).</p>
+  </footer>
+
+</main>
+</body>
+</html>
